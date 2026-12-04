@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 12 Lesson Preparations</title>
+<style>
+:root{
+  --navy:#183b63; --blue:#2866a0; --pale:#edf4fb; --ink:#243447;
+  --muted:#66788a; --line:#dce5ee; --paper:#ffffff; --bg:#f3f6fa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55}
+.site-header{background:linear-gradient(120deg,#17385e,#2c6598);color:white;padding:34px 18px 30px;text-align:center}
+.site-header h1{margin:0;font-size:clamp(25px,4vw,36px);letter-spacing:.2px}
+.site-header p{margin:7px 0 0;color:#e4edf7;font-size:15px}
+.container{width:min(100% - 30px,1000px);margin:28px auto 55px}
+.selector-panel,.lesson-panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #193b5d0c}
+.selector-panel{padding:22px;margin-bottom:24px}
+.selector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:0 0 7px}
+select{width:100%;height:46px;border:1px solid #cbd7e3;border-radius:8px;background:#fff;padding:0 12px;color:var(--ink);font-size:15px}
+select:disabled{background:#f0f3f6;color:#9aa7b4}
+.lesson-panel{padding:24px}
+.lesson-heading{border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:20px}
+.eyebrow{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue);font-weight:700}
+.lesson-heading h2{margin:4px 0 0;color:var(--navy);font-size:25px}
+.lesson-heading p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.content-box{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden;min-width:0}
+.box-title{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--pale);padding:11px 14px;border-bottom:1px solid var(--line)}
+.box-title h3{margin:0;color:var(--navy);font-size:15px}
+.copy-btn{border:1px solid #b9cde0;background:#fff;color:var(--navy);border-radius:6px;padding:6px 10px;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap}
+.copy-btn:hover{background:#e4eef8}
+.box-content{padding:14px 16px;font-size:14px}
+.box-content p{margin:0 0 8px}
+.box-content p:last-child{margin-bottom:0}
+.box-content ul,.box-content ol{margin:5px 0 0;padding-left:21px}
+.box-content li{margin:4px 0}
+.wide{grid-column:1/-1}
+.procedure-row{padding:9px 0;border-bottom:1px dashed var(--line)}
+.procedure-row:last-child{border-bottom:0;padding-bottom:0}
+.procedure-row strong{color:var(--navy)}
+.hidden{display:none}
+.empty-state{text-align:center;padding:32px 15px;color:var(--muted)}
+.empty-state strong{display:block;color:var(--navy);font-size:18px;margin-bottom:5px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#17385e;color:white;padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
+@media(max-width:700px){
+ .selector-grid{grid-template-columns:1fr}
+ .boxes{grid-template-columns:1fr}
+ .lesson-panel{padding:16px}
+ .selector-panel{padding:17px}
+ .lesson-heading h2{font-size:21px}
+}
+@media print{
+ body{background:#fff}
+ .site-header{background:#fff;color:#111;padding:12px}
+ .site-header p{color:#333}
+ .selector-panel,.copy-btn,footer{display:none!important}
+ .container{width:100%;margin:0}
+ .lesson-panel{border:0;box-shadow:none;padding:0}
+ .content-box{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <h1>Grade 12 Lesson Preparations</h1>
+  <p>Semester 2 · Prepared by Mr. Hani Abdeen</p>
+</header>
+
+<main class="container">
+  <section class="selector-panel">
+    <div class="selector-grid">
+      <div class="field">
+        <label for="theme">Choose the Theme</label>
+        <select id="theme"><option value="">Choose the Theme</option></select>
+      </div>
+      <div class="field">
+        <label for="unit">Choose the Unit</label>
+        <select id="unit" disabled><option value="">Choose the Unit</option></select>
+      </div>
+      <div class="field">
+        <label for="lesson">Choose the Lesson</label>
+        <select id="lesson" disabled><option value="">Choose the Lesson</option></select>
+      </div>
+    </div>
+  </section>
+
+  <section id="emptyState" class="lesson-panel empty-state">
+    <strong>Your lesson preparation will appear here</strong>
+    Choose a theme, a unit, and a lesson to view the preparation.
+  </section>
+
+  <section id="lessonPanel" class="lesson-panel hidden">
+    <div class="lesson-heading">
+      <div class="eyebrow">Sample lesson preparation · Demonstration only</div>
+      <h2 id="lessonTitle">Press Photography – Lesson 1</h2>
+      <p id="lessonMeta">Theme 1 · Unit 1</p>
+    </div>
+    <div class="boxes" id="boxes">
+
+      <article class="content-box">
+        <div class="box-title"><h3>1. Objectives</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content">
+          <ol>
+            <li>Identify the main features of press photography.</li>
+            <li>Describe how photographs support news stories.</li>
+            <li>Express a simple opinion about a news photograph.</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="content-box">
+        <div class="box-title"><h3>2. Taxonomy</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content"><p>Remembering · Understanding · Applying · Analysing</p></div>
+      </article>
+
+      <article class="content-box">
+        <div class="box-title"><h3>3. Teaching Strategies</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content">
+          <ul><li>Brainstorming</li><li>Participative Learning</li><li>Cooperative Learning</li></ul>
+        </div>
+      </article>
+
+      <article class="content-box">
+        <div class="box-title"><h3>4. Concepts</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content">
+          <p>Press photography · Photojournalist · Caption · Headline · News image · Camera angle · Breaking news · Evidence · Event · Source · Audience · Newspaper · Media · Report · Visual story</p>
+        </div>
+      </article>
+
+      <article class="content-box">
+        <div class="box-title"><h3>5. Warm-up Activity</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content">
+          <p><strong>Teacher’s Actions:</strong> Show students a news photograph and ask them what they can see.</p>
+          <p><strong>Assessment:</strong> Check whether students can identify the event and give one detail.</p>
+        </div>
+      </article>
+
+      <article class="content-box wide">
+        <div class="box-title"><h3>6. School Activities / Lesson Procedures</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content">
+          <div class="procedure-row"><strong>Coursebook Page:</strong> Page 2 (sample)</div>
+          <div class="procedure-row"><strong>Activity:</strong> Looking at and discussing press photographs</div>
+          <div class="procedure-row"><strong>Timing:</strong> 10 minutes</div>
+          <div class="procedure-row"><strong>Teacher’s and Students’ Procedures:</strong> The teacher asks students to describe the photograph. Students work in pairs to identify the people, place, and event. They then share their ideas with the class.</div>
+          <div class="procedure-row"><strong>HOTS Questions:</strong>
+            <ul><li>Why might a newspaper choose this photograph?</li><li>How could a different photograph change the reader’s opinion?</li></ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-box">
+        <div class="box-title"><h3>7. Formative Assessment</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content"><p>Ask students to explain how the photograph helps readers understand the news story.</p></div>
+      </article>
+
+      <article class="content-box">
+        <div class="box-title"><h3>8. Closing Activity</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content"><p>Students tell a partner one important thing they learned about press photography.</p></div>
+      </article>
+
+      <article class="content-box">
+        <div class="box-title"><h3>9. Closing Assessment</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content"><p>Students write one sentence explaining the purpose of a press photograph.</p></div>
+      </article>
+
+      <article class="content-box">
+        <div class="box-title"><h3>10. Comments to Students and Guardians</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content"><p>Your son participated in the lesson and practised describing news photographs. He should revise the key vocabulary at home.</p></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>Grade 12 English · Semester 2</footer>
+<div id="toast" class="toast">Content copied</div>
+
+<script>
+const themes = [
+ {name:"Theme 1 – News and the Media",units:[
+  {name:"Press Photography",lessons:4},{name:"The Skill of Interviewing",lessons:4},{name:"News Stories",lessons:3},{name:"Working in the Media",lessons:3},{name:"The Story of the Titanic",lessons:4}]},
+ {name:"Theme 2 – Work and Careers",units:[
+  {name:"Unit 1 – Which Career?",lessons:4},{name:"Unit 2 – Job Interviews",lessons:4},{name:"Unit 3 – More about Jobs",lessons:3},{name:"Unit 4 – Working in a Team",lessons:3},{name:"Unit 5 – Applying for a Job",lessons:4}]},
+ {name:"Theme 3 – Health and Safety",units:[
+  {name:"Unit 1 – Healthy Living",lessons:4},{name:"Unit 2 – Safety in and around the Home",lessons:4},{name:"Unit 3 – Be Prepared!",lessons:3},{name:"Unit 4 – Sport and Health",lessons:3},{name:"Unit 5 – What Do You Think?",lessons:4}]},
+ {name:"Theme 4 – Citizenship",units:[
+  {name:"Unit 1 – Being a Citizen",lessons:4},{name:"Unit 2 – NGOs",lessons:4},{name:"Unit 3 – Model Citizens",lessons:3},{name:"Unit 4 – Being an Omani Citizen",lessons:3},{name:"Unit 5 – Global Citizenship",lessons:4}]}
+];
+const themeSelect=document.getElementById("theme");
+const unitSelect=document.getElementById("unit");
+const lessonSelect=document.getElementById("lesson");
+const lessonPanel=document.getElementById("lessonPanel");
+const emptyState=document.getElementById("emptyState");
+themes.forEach((t,i)=>themeSelect.add(new Option(t.name,String(i))));
+themeSelect.addEventListener("change",()=>{
+ unitSelect.innerHTML='<option value="">Choose the Unit</option>';
+ lessonSelect.innerHTML='<option value="">Choose the Lesson</option>';
+ unitSelect.disabled=!themeSelect.value; lessonSelect.disabled=true;
+ lessonPanel.classList.add("hidden"); emptyState.classList.remove("hidden");
+ if(themeSelect.value) themes[Number(themeSelect.value)].units.forEach((u,i)=>unitSelect.add(new Option(u.name,String(i))));
+});
+unitSelect.addEventListener("change",()=>{
+ lessonSelect.innerHTML='<option value="">Choose the Lesson</option>';
+ lessonSelect.disabled=!unitSelect.value;
+ lessonPanel.classList.add("hidden"); emptyState.classList.remove("hidden");
+ if(unitSelect.value){
+  const unit=themes[Number(themeSelect.value)].units[Number(unitSelect.value)];
+  for(let i=1;i<=unit.lessons;i++) lessonSelect.add(new Option("Lesson "+i,String(i)));
+ }
+});
+lessonSelect.addEventListener("change",()=>{
+ if(!lessonSelect.value){lessonPanel.classList.add("hidden");emptyState.classList.remove("hidden");return;}
+ const theme=themes[Number(themeSelect.value)];
+ const unit=theme.units[Number(unitSelect.value)];
+ const isDemo=Number(themeSelect.value)===0 && Number(unitSelect.value)===0 && Number(lessonSelect.value)===1;
+ document.getElementById("lessonTitle").textContent=unit.name+" – Lesson "+lessonSelect.value;
+ document.getElementById("lessonMeta").textContent=theme.name+" · "+unit.name;
+ document.querySelector(".eyebrow").textContent=isDemo?"Sample lesson preparation · Demonstration only":"Preparation layout preview · Sample content";
+ lessonPanel.classList.remove("hidden");emptyState.classList.add("hidden");
+});
+document.querySelectorAll(".copy-btn").forEach(btn=>{
+ btn.addEventListener("click",async()=>{
+  const box=btn.closest(".content-box");
+  const content=box.querySelector(".box-content").innerText.trim();
+  try{
+   await navigator.clipboard.writeText(content);
+   showToast("Section content copied");
+  }catch(e){
+   const area=document.createElement("textarea");area.value=content;document.body.appendChild(area);
+   area.select();document.execCommand("copy");area.remove();showToast("Section content copied");
+  }
+ });
+});
+let toastTimer;
+function showToast(message){
+ const toast=document.getElementById("toast");toast.textContent=message;toast.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),1800);
+}
+</script>
+</body>
+</html>
