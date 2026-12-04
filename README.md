@@ -4,7 +4,7 @@ It contains preparation for grade 12 semester 2
 
 ## About This Project
 
-This is my first GitHub project.
+This is my first GitHub project. 
 
 ## My Goals
 
