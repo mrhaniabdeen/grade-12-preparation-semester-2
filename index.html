@@ -96,7 +96,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
 
   <section id="lessonPanel" class="lesson-panel hidden">
     <div class="lesson-heading">
-      <div class="eyebrow">Sample lesson preparation · Demonstration only</div>
+      <div class="eyebrow">Lesson preparation</div>
       <h2 id="lessonTitle">Press Photography – Lesson 1</h2>
       <p id="lessonMeta">Theme 1 · Unit 1</p>
     </div>
@@ -158,19 +158,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
         <div class="box-content"><p>Ask students to explain how the photograph helps readers understand the news story.</p></div>
       </article>
 
-      <article class="content-box">
-        <div class="box-title"><h3>8. Closing Activity</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content"><p>Students tell a partner one important thing they learned about press photography.</p></div>
-      </article>
+
 
       <article class="content-box">
-        <div class="box-title"><h3>9. Closing Assessment</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-title"><h3>8. Closing Assessment</h3><button class="copy-btn" type="button">Copy</button></div>
         <div class="box-content"><p>Students write one sentence explaining the purpose of a press photograph.</p></div>
       </article>
 
       <article class="content-box">
-        <div class="box-title"><h3>10. Comments to Students and Guardians</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content"><p>Your son participated in the lesson and practised describing news photographs. He should revise the key vocabulary at home.</p></div>
+        <div class="box-title"><h3>9. Comments to Students and Guardians</h3><button class="copy-btn" type="button">Copy</button></div>
+        <div class="box-content"><p>The student participated in the lesson and practised describing news photographs. The student should revise the key vocabulary at home.</p></div>
       </article>
     </div>
   </section>
@@ -219,7 +216,7 @@ lessonSelect.addEventListener("change",()=>{
  const isDemo=Number(themeSelect.value)===0 && Number(unitSelect.value)===0 && Number(lessonSelect.value)===1;
  document.getElementById("lessonTitle").textContent=["Lesson One","Lesson Two","Lesson Three","Lesson Four"][Number(lessonSelect.value)-1];
  document.getElementById("lessonMeta").textContent=theme.name+" · "+unit.name;
- document.querySelector(".eyebrow").textContent=isDemo?"Sample lesson preparation · Demonstration only":"Preparation layout preview · Sample content";
+ document.querySelector(".eyebrow").textContent=isDemo?"Sample lesson preparation · Demonstration only":"Lesson preparation";
  lessonPanel.classList.remove("hidden");emptyState.classList.add("hidden");
 });
 document.querySelectorAll(".copy-btn").forEach(btn=>{
