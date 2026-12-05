@@ -199,7 +199,7 @@ lessonData.push(...[{"objectives":["Explain how interests, abilities and persona
 function renderLesson(index){
  const d=lessonData[index];
  const sections=[
-  ["1. Objectives","<p><strong>By the end of this lesson, students will be able to:</strong></p><ol>"+d.objectives.map(x=>"<li>"+x+"</li>").join("")+"</ol>"],
+  ["1. Objectives","<p><strong>By the end of this lesson, students will be able to:</strong></p><ol>"+d.objectives.slice(0,2).map(x=>"<li>"+x+"</li>").join("")+"</ol>"],
   ["2. Taxonomy","<p>"+d.taxonomy+"</p>"],
   ["3. Teaching Strategies","<ul>"+d.strategies.map(x=>"<li>"+x+"</li>").join("")+"</ul>"],
   ["4. Concepts","<ul>"+d.concepts.map(x=>"<li><strong>"+x[0]+":</strong> "+x[1]+"</li>").join("")+"</ul>"],
