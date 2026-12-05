@@ -206,7 +206,8 @@ unitSelect.addEventListener("change",()=>{
  lessonPanel.classList.add("hidden"); emptyState.classList.remove("hidden");
  if(unitSelect.value){
   const unit=themes[Number(themeSelect.value)].units[Number(unitSelect.value)];
-  const lessonNames=["Lesson One","Lesson Two","Lesson Three","Lesson Four"];\n  for(let i=1;i<=unit.lessons;i++) lessonSelect.add(new Option(lessonNames[i-1],String(i)));
+  const lessonNames=["Lesson One","Lesson Two","Lesson Three","Lesson Four"];
+  for(let i=1;i<=unit.lessons;i++) lessonSelect.add(new Option(lessonNames[i-1],String(i)));
  }
 });
 lessonSelect.addEventListener("change",()=>{
