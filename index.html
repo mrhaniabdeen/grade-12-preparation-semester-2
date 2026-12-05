@@ -100,76 +100,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}
       <h2 id="lessonTitle">Press Photography – Lesson 1</h2>
       <p id="lessonMeta">Theme 1 · Unit 1</p>
     </div>
-    <div class="boxes" id="boxes">
-
-      <article class="content-box">
-        <div class="box-title"><h3>1. Objectives</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content">
-          <ol>
-            <li>Identify the main features of press photography.</li>
-            <li>Describe how photographs support news stories.</li>
-            <li>Express a simple opinion about a news photograph.</li>
-          </ol>
-        </div>
-      </article>
-
-      <article class="content-box">
-        <div class="box-title"><h3>2. Taxonomy</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content"><p>Remembering · Understanding · Applying · Analysing</p></div>
-      </article>
-
-      <article class="content-box">
-        <div class="box-title"><h3>3. Teaching Strategies</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content">
-          <ul><li>Brainstorming</li><li>Participative Learning</li><li>Cooperative Learning</li></ul>
-        </div>
-      </article>
-
-      <article class="content-box">
-        <div class="box-title"><h3>4. Concepts</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content">
-          <p>Press photography · Photojournalist · Caption · Headline · News image · Camera angle · Breaking news · Evidence · Event · Source · Audience · Newspaper · Media · Report · Visual story</p>
-        </div>
-      </article>
-
-      <article class="content-box">
-        <div class="box-title"><h3>5. Warm-up Activity</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content">
-          <p><strong>Teacher’s Actions:</strong> Show students a news photograph and ask them what they can see.</p>
-          <p><strong>Assessment:</strong> Check whether students can identify the event and give one detail.</p>
-        </div>
-      </article>
-
-      <article class="content-box wide">
-        <div class="box-title"><h3>6. School Activities / Lesson Procedures</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content">
-          <div class="procedure-row"><strong>Coursebook Page:</strong> Page 2 (sample)</div>
-          <div class="procedure-row"><strong>Activity:</strong> Looking at and discussing press photographs</div>
-          <div class="procedure-row"><strong>Timing:</strong> 10 minutes</div>
-          <div class="procedure-row"><strong>Teacher’s and Students’ Procedures:</strong> The teacher asks students to describe the photograph. Students work in pairs to identify the people, place, and event. They then share their ideas with the class.</div>
-          <div class="procedure-row"><strong>HOTS Questions:</strong>
-            <ul><li>Why might a newspaper choose this photograph?</li><li>How could a different photograph change the reader’s opinion?</li></ul>
-          </div>
-        </div>
-      </article>
-
-      <article class="content-box">
-        <div class="box-title"><h3>7. Formative Assessment</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content"><p>Ask students to explain how the photograph helps readers understand the news story.</p></div>
-      </article>
-
-
-
-      <article class="content-box">
-        <div class="box-title"><h3>8. Closing Assessment</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content"><p>Students write one sentence explaining the purpose of a press photograph.</p></div>
-      </article>
-
-      <article class="content-box">
-        <div class="box-title"><h3>9. Comments to Students and Guardians</h3><button class="copy-btn" type="button">Copy</button></div>
-        <div class="box-content"><p>The student participated in the lesson and practised describing news photographs. The student should revise the key vocabulary at home.</p></div>
-      </article>
-    </div>
+    <div class="boxes" id="boxes"></div>
   </section>
 </main>
 
@@ -210,14 +141,108 @@ unitSelect.addEventListener("change",()=>{
   for(let i=1;i<=unit.lessons;i++) lessonSelect.add(new Option(lessonNames[i-1],String(i)));
  }
 });
+
+const lessonData = [
+{
+ objectives:["Identify different ways of getting news and compare present-day methods with those used by older generations.","Understand and use key vocabulary related to news, journalism and the media.","Discuss the importance of following news and express preferences about news sources."],
+ taxonomy:"Remembering · Understanding · Applying · Analysing",
+ strategies:["Brainstorming","Participative Learning","Cooperative Learning"],
+ concepts:["media","news","journalism","journalist","reporter","the Press","newspaper","magazine","television","radio","social media","headlines","source","interview","celebrity","local news","international news"],
+ warmup:"Ask students where they usually get their news. Elicit examples such as newspapers, television, radio and social media. Ask one or two students to explain why they prefer that source.",
+ procedures:[
+  ["Lead-in","5 minutes","Introduce the theme by asking what students understand by “the media”. Explain that media refers to organisations that provide news and information, such as newspapers, magazines, TV and radio stations. Ask why following the news is important and whether students prefer local or international news."],
+  ["Coursebook p.1 – Activity 1","10 minutes","Direct students to the six pictures. In pairs, they identify the different ways of getting news and compare them with the ways their grandparents got news. Elicit differences between past and present methods. Ask students to support their answers with details from the pictures."],
+  ["Coursebook p.1 – Activity 2","15 minutes","Students read the short text and check the meanings of the words in bold. They may use dictionaries and work individually or in pairs. Ask them to record each word with its meaning in their vocabulary books. Check understanding of “the Press”, “source”, “headlines” and “journalism”."]
+ ],
+ hots:["How has the way people get news changed over time?","Why might people choose one news source instead of another?","Can social media always be trusted as a source of news? Why or why not?"],
+ formative:"Monitor pair discussions and vocabulary work. Ask students to explain selected words in their own words and give an example of a news source.",
+ closing:"Students name one news source, explain why people use it, and write one new media-related word with its meaning.",
+ comments:"The student explored different ways of getting news and practised key vocabulary related to the media. The student should revise the vocabulary from Coursebook page 1 and be ready to use the words in short spoken answers."
+},
+{
+ objectives:["Describe the content and purpose of a press photograph.","Skim a text to identify its main idea and select a suitable heading.","Match vocabulary items with their meanings using information in a reading text."],
+ taxonomy:"Remembering · Understanding · Applying · Analysing",
+ strategies:["Brainstorming","Cooperative Learning","Discovery","Participative Learning"],
+ concepts:["press photography","press photographer","paparazzi","photograph","visual message","dramatic scene","flooded wadi","skimming","main idea","heading","paragraph","context","vocabulary","meaning","caption","news image","celebrity"],
+ warmup:"Display or refer students to the press photograph in Coursebook page 2. Ask them to say what they can see and what might have happened. Invite them to explain how a photograph can communicate information.",
+ procedures:[
+  ["Coursebook p.2 – Activity 1","10 minutes","Students discuss the picture in pairs or small groups. Elicit what the picture shows and why it is effective. Discuss the saying “One picture is worth a thousand words” and how an image can communicate a message more efficiently than a long description. Briefly remind students about the dangers of flooded wadis, as noted in the Teacher’s Book."],
+  ["Coursebook p.2 – Activity 2","12 minutes","Students read the four alternative headings and predict the meaning of “paparazzi”. They then skim the text quickly to choose the best heading. Check the answer together: heading d. Draw attention to the first sentences of paragraphs as clues to the main idea and locate the explanation of “paparazzi” in the second sentence of paragraph two."],
+  ["Coursebook p.3 – Activity 3","8 minutes","Students read the text in Activity 2 again. Before reading, they write the six words from the left column in their exercise books. They find each word in the text and match it to the correct meaning. Ask them to write the complete words and meanings, not only letters and numbers. Check answers: 1-e, 2-a, 3-d, 4-f, 5-c, 6-b."]
+ ],
+ hots:["How can a photograph communicate an idea more effectively than a written description?","Why might the first sentences of a paragraph help a reader identify its main idea?","What clues in the text help readers understand the word “paparazzi”?"],
+ formative:"Check students’ choice of heading and ask them to justify it using an idea from the text. Monitor the vocabulary matching and check that meanings are written in full.",
+ closing:"Students state the main idea of the reading in one sentence and explain the meaning of “paparazzi” using their own words.",
+ comments:"The student practised describing a press photograph, skimming for the main idea and matching vocabulary in context. The student should review the reading text and the six matched words."
+},
+{
+ objectives:["Locate specific information in a reading text and answer questions briefly.","Identify details about the work of press photographers.","Discuss the advantages and disadvantages of a career in press photography."],
+ taxonomy:"Remembering · Understanding · Applying · Analysing · Evaluating",
+ strategies:["Self Learning","Cooperative Learning","Participative Learning","Problem Solving"],
+ concepts:["reading for detail","specific information","short answer","press photographer","career","photography","developing pictures","newspapers","magazines","news","false fire alarm","actors","actresses","singers","sports personalities","politicians","working hours","deadlines","pressure"],
+ warmup:"Ask students what information they remember from the previous lesson about paparazzi and press photography. Invite them to predict what kinds of details a reader might need to find in a text.",
+ procedures:[
+  ["Workbook p.2 – Activity 1","15 minutes","Students read the Coursebook text in Activity 2 again and answer the four questions in their exercise books. Remind them that each answer must contain no more than four words. Encourage them to locate the relevant part of the text before writing. Check answers and ask students to point to the supporting information."],
+  ["Workbook p.2 – Activity 2","10 minutes","Discuss whether students would be interested in a career in press photography and ask them to give reasons. Elicit possible advantages and disadvantages. Explain, following the Teacher’s Book, that the job can be rewarding and creative and may involve travel, but it also requires being in the right place at the right time, working evenings or weekends, working under pressure and meeting tight deadlines."],
+  ["Guided pair discussion","5 minutes","Students work in pairs to give one advantage and one disadvantage of press photography. They use information from the reading and add a reason to support each point. Invite a few pairs to report their ideas."]
+ ],
+ hots:["Which details in the text helped you answer the questions accurately?","Would press photography suit everyone? Give reasons based on the demands of the job.","Which is more important for a press photographer: creativity or working under pressure? Explain your view."],
+ formative:"Check that short answers stay within the four-word limit and are supported by the text. Listen for relevant reasons during the career discussion.",
+ closing:"Students write one advantage and one disadvantage of working as a press photographer, using information from the lesson.",
+ comments:"The student practised reading for specific information and discussed the demands of a career in press photography. The student should review the short answers and be able to support an opinion with a reason."
+},
+{
+ objectives:["Identify key information about Omani press photographer Abdullah Al Shuhi.","Answer multiple-choice questions by selecting the correct option.","Express and support opinions about celebrities, paparazzi and privacy."],
+ taxonomy:"Remembering · Understanding · Applying · Analysing · Evaluating",
+ strategies:["Cooperative Learning","Participative Learning","Brainstorming","Problem Solving"],
+ concepts:["Omani photographer","Abdullah Al Shuhi","interview","technician","newspaper","developing photographs","message","patience","multiple choice","celebrity","paparazzi","privacy","rights","responsibilities","opinion","evidence","discussion","debate"],
+ warmup:"Ask students what qualities a press photographer needs. Elicit ideas such as patience and being ready to capture an important moment. Introduce the interview with an Omani press photographer.",
+ procedures:[
+  ["Workbook p.3 – Activity 3","10 minutes","Students look at the picture and guess Abdullah Al Shuhi’s job. They read the interview and answer the three questions in their exercise books. Check answers: he started developing photos while working as a technician on a newspaper; a picture can get a message across very quickly; and his advice is to work hard and learn to be patient."],
+  ["Workbook p.3 – Activity 4","8 minutes","Students read the instructions carefully and answer the multiple-choice questions. Go over the rubric and remind them to shade the correct bubble for each item. Check the answers: 1 newspapers and magazines; 2 developing pictures; 3 photography; 4 want to get news quickly."],
+  ["Coursebook p.3 – Time to Talk","12 minutes","Before discussion, students make individual notes in response to the questions. They may use ideas from Coursebook Activity 2 but should also add their own ideas. Students discuss celebrities and paparazzi in pairs or small groups. Invite a spokesperson to summarise the group’s views, then open the discussion to the class."]
+ ],
+ hots:["Why can a photograph communicate a message very quickly?","Do celebrities have the right to privacy even when they are famous? Give reasons.","Where should the media draw the line between public interest and a person’s privacy?"],
+ formative:"Check answers to the interview and multiple-choice tasks. During Time to Talk, assess whether students express a clear opinion and support it with a reason or example.",
+ closing:"Students complete an exit response: “Paparazzi should/should not photograph celebrities because …” They must give one clear reason.",
+ comments:"The student learned about an Omani press photographer and practised comprehension and multiple-choice skills. The student also discussed the rights of celebrities and the responsibilities of paparazzi. The student should revise the interview details and prepare to support opinions with reasons."
+}
+];
+
+function renderLesson(index){
+ const d=lessonData[index];
+ const sections=[
+  ["1. Objectives","<ol>"+d.objectives.map(x=>"<li>"+x+"</li>").join("")+"</ol>"],
+  ["2. Taxonomy","<p>"+d.taxonomy+"</p>"],
+  ["3. Teaching Strategies","<ul>"+d.strategies.map(x=>"<li>"+x+"</li>").join("")+"</ul>"],
+  ["4. Concepts","<ul>"+d.concepts.map(x=>"<li>"+x+"</li>").join("")+"</ul>"],
+  ["5. Warm-up Activity","<p>"+d.warmup+"</p><p><strong>Timing:</strong> 5 minutes</p>"],
+  ["6. School Activities / Lesson Procedures",d.procedures.map(p=>"<div class='procedure-row'><strong>"+p[0]+"</strong><p><strong>Timing:</strong> "+p[1]+"</p><p>"+p[2]+"</p></div>").join("")+"<div class='procedure-row'><strong>HOTS Questions</strong><ul>"+d.hots.map(x=>"<li>"+x+"</li>").join("")+"</ul></div>"],
+  ["7. Formative Assessment","<p>"+d.formative+"</p>"],
+  ["8. Closing Assessment","<p>"+d.closing+"</p><p><strong>Timing:</strong> 5 minutes</p>"],
+  ["9. Comments to Students and Guardians","<p>"+d.comments+"</p>"]
+ ];
+ document.getElementById("boxes").innerHTML=sections.map((s,i)=>"<article class='content-box "+(i===5?"wide":"")+"'><div class='box-title'><h3>"+s[0]+"</h3><button class='copy-btn' type='button'>Copy</button></div><div class='box-content'>"+s[1]+"</div></article>").join("");
+ document.querySelectorAll(".copy-btn").forEach(btn=>{
+  btn.addEventListener("click",async()=>{
+   const text=btn.closest(".content-box").querySelector(".box-content").innerText.trim();
+   try{await navigator.clipboard.writeText(text);showToast("Section content copied");}
+   catch(e){const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();showToast("Section content copied");}
+  });
+ });
+}
 lessonSelect.addEventListener("change",()=>{
  if(!lessonSelect.value){lessonPanel.classList.add("hidden");emptyState.classList.remove("hidden");return;}
  const theme=themes[Number(themeSelect.value)];
- const unit=theme.units[Number(unitSelect.value)];
- const isDemo=Number(themeSelect.value)===0 && Number(unitSelect.value)===0 && Number(lessonSelect.value)===1;
+ const unit=themes[Number(themeSelect.value)].units[Number(unitSelect.value)];
  document.getElementById("lessonTitle").textContent=["Lesson One","Lesson Two","Lesson Three","Lesson Four"][Number(lessonSelect.value)-1];
  document.getElementById("lessonMeta").textContent=theme.name+" · "+unit.name;
- document.querySelector(".eyebrow").textContent=isDemo?"Sample lesson preparation · Demonstration only":"Lesson preparation";
+ document.querySelector(".eyebrow").textContent="Lesson preparation";
+ if(Number(themeSelect.value)===0 && Number(unitSelect.value)===0){
+  renderLesson(Number(lessonSelect.value)-1);
+ } else {
+  document.getElementById("boxes").innerHTML="<article class='content-box wide'><div class='box-title'><h3>Preparation not added yet</h3></div><div class='box-content'><p>This lesson has not been prepared yet. Its content will be added from the Teacher’s Book before it is marked complete.</p></div></article>";
+ }
  lessonPanel.classList.remove("hidden");emptyState.classList.add("hidden");
 });
 document.querySelectorAll(".copy-btn").forEach(btn=>{
