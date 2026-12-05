@@ -209,7 +209,7 @@ unitSelect.addEventListener("change",()=>{
  lessonPanel.classList.add("hidden"); emptyState.classList.remove("hidden");
  if(unitSelect.value){
   const unit=themes[Number(themeSelect.value)].units[Number(unitSelect.value)];
-  for(let i=1;i<=unit.lessons;i++) lessonSelect.add(new Option("Lesson "+i,String(i)));
+  const lessonNames=["Lesson One","Lesson Two","Lesson Three","Lesson Four"];\n  for(let i=1;i<=unit.lessons;i++) lessonSelect.add(new Option(lessonNames[i-1],String(i)));
  }
 });
 lessonSelect.addEventListener("change",()=>{
@@ -217,7 +217,7 @@ lessonSelect.addEventListener("change",()=>{
  const theme=themes[Number(themeSelect.value)];
  const unit=theme.units[Number(unitSelect.value)];
  const isDemo=Number(themeSelect.value)===0 && Number(unitSelect.value)===0 && Number(lessonSelect.value)===1;
- document.getElementById("lessonTitle").textContent=unit.name+" – Lesson "+lessonSelect.value;
+ document.getElementById("lessonTitle").textContent=["Lesson One","Lesson Two","Lesson Three","Lesson Four"][Number(lessonSelect.value)-1];
  document.getElementById("lessonMeta").textContent=theme.name+" · "+unit.name;
  document.querySelector(".eyebrow").textContent=isDemo?"Sample lesson preparation · Demonstration only":"Preparation layout preview · Sample content";
  lessonPanel.classList.remove("hidden");emptyState.classList.add("hidden");
