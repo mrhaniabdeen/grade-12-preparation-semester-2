@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Healthy Living – Lesson 3 – Interactive Game</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#243447;font-family:Arial,sans-serif;line-height:1.5}
+main{max-width:720px;margin:24px auto;padding:18px}.card{background:white;border:1px solid #dce5ee;border-radius:14px;padding:22px;box-shadow:0 5px 18px #193b5d0c}
+h1{font-size:25px;color:#183b63;margin:0 0 8px}.meta{color:#66788a;margin-bottom:20px}
+#question{font-size:19px;font-weight:700;margin:18px 0}.option{display:block;width:100%;text-align:left;padding:13px;margin:9px 0;border:1px solid #cbd7e3;border-radius:9px;background:#fff;color:#243447;font-size:16px;cursor:pointer}
+.option:disabled{cursor:default}.option.correct{border-color:#25834a;background:#e9f7ee}.option.wrong{border-color:#bd3d3d;background:#fff0f0}
+#feedback{min-height:28px;font-weight:700;margin:14px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}
+button.action{border:0;border-radius:8px;padding:11px 17px;background:#183b63;color:white;font-weight:700;font-size:15px;cursor:pointer}
+button.action:disabled{opacity:.45;cursor:default}.score{font-weight:700;color:#2866a0}
+@media(max-width:520px){main{margin:8px auto;padding:10px}.card{padding:17px}h1{font-size:22px}}
+</style></head><body><main><section class="card">
+<h1>Healthy Living – Lesson 3</h1><div class="meta">Choose the best answer. Get instant feedback and try again to improve your score.</div>
+<div class="score" id="progress">Question 1 of 5 · Score: 0</div><div id="question"></div><div id="options"></div><div id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="action" id="next" disabled>Next</button><button class="action" id="restart" hidden>Play again</button></div>
+</section></main>
+<script>
+const questions=[["When should students answer the timed-reading questions?","While reading","After finishing the text","Before reading",1],["What accuracy target is suggested for timed reading?","50%","75%","100%",1],["Where is Workbook Communication Activity 3?","Page 30","Page 61","Page 66",2],["How many healthy behaviours should students list first in Time to Talk?","Three","Six","Ten",1],["What should students do in the group stage of Time to Talk?","Make a new group list","Copy the first list","Work silently alone",0]];let index=0,score=0,answered=false;
+const progress=document.getElementById('progress'),question=document.getElementById('question'),options=document.getElementById('options'),feedback=document.getElementById('feedback'),next=document.getElementById('next'),restart=document.getElementById('restart');
+function render(){answered=false;const q=questions[index];progress.textContent='Question '+(index+1)+' of '+questions.length+' · Score: '+score;question.textContent=q[0];options.innerHTML='';feedback.textContent='';q.slice(1,4).forEach((label,i)=>{const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+label;b.onclick=()=>choose(i,b);options.appendChild(b)});next.disabled=true;next.hidden=false;restart.hidden=true}
+function choose(i,button){if(answered)return;answered=true;const q=questions[index];[...options.children].forEach((b,n)=>{b.disabled=true;if(n===q[4])b.classList.add('correct')});if(i===q[4]){score++;feedback.textContent='Correct! Well done.';feedback.style.color='#25834a'}else{button.classList.add('wrong');feedback.textContent='Not quite. The correct answer is '+String.fromCharCode(65+q[4])+'.';feedback.style.color='#bd3d3d'}progress.textContent='Question '+(index+1)+' of '+questions.length+' · Score: '+score;next.disabled=false;if(index===questions.length-1)next.textContent='See result'}
+next.onclick=()=>{if(index<questions.length-1){index++;next.textContent='Next';render()}else{question.textContent='You scored '+score+' out of '+questions.length+'.';options.innerHTML='';feedback.textContent=score===questions.length?'Excellent work!':'Good effort. Review the lesson and try again.';next.hidden=true;restart.hidden=false;progress.textContent='Game completed · Score: '+score+'/'+questions.length}};
+restart.onclick=()=>{index=0;score=0;next.textContent='Next';render()};render();
+</script></body></html>
